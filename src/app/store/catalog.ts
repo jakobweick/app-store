@@ -1,0 +1,33 @@
+export const PRODUCTS = [
+  { name: "Photo Editor Pro", price: 29.99, serialPrefix: "PEP" },
+  { name: "Budget Planner", price: 9.5, serialPrefix: "BPL" },
+  { name: "Code Studio", price: 79, serialPrefix: "CDS" },
+] as const;
+
+export const COUNTRIES = [
+  "Australia",
+  "Austria",
+  "Belgium",
+  "Brazil",
+  "Canada",
+  "China",
+  "Denmark",
+  "Finland",
+  "France",
+  "Germany",
+  "India",
+  "Ireland",
+  "Italy",
+  "Japan",
+  "Mexico",
+  "Netherlands",
+  "New Zealand",
+  "Norway",
+  "Poland",
+  "Portugal",
+  "Spain",
+  "Sweden",
+  "Switzerland",
+  "United Kingdom",
+  "United States",
+];
