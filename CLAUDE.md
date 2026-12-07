@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 - `npm run dev`: dev server on http://localhost:3000
+- `npm run api`: json-server mock API on http://localhost:3001, serving `src/app/_data/db.json`. `/fetch-data` needs it running (override the URL with `ORDERS_API_URL`)
 - `npm run build` / `npm run start`: production build, then serve it
 - `npm run lint`: ESLint (flat config in `eslint.config.mjs`)
 - `npx next typegen && npx tsc --noEmit`: type check. `typegen` creates the global route types (`LayoutProps<"/">` etc.), which are used without imports
