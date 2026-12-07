@@ -43,6 +43,11 @@ function OrderForm({ onReset }: { onReset: () => void }) {
         <p>
           Your serial number: <code className="font-mono">{placed.serial}</code>
         </p>
+        <p>
+          {placed.emailed
+            ? `We also emailed it to ${placed.email}.`
+            : "We could not email it to you, so please save it now."}
+        </p>
         <button type="button" onClick={onReset} className="underline">
           Place another order
         </button>

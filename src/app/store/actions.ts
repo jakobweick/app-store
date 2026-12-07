@@ -3,6 +3,7 @@
 import axios from "axios";
 import { Order, type OrderErrors } from "@/models/order";
 import { COUNTRIES, PRODUCTS } from "./catalog";
+import { sendSerialEmail } from "./serial-email";
 
 const API_URL = process.env.ORDERS_API_URL ?? "http://localhost:3001";
 
@@ -11,7 +12,12 @@ export interface OrderFormState {
   message?: string;
   /** Sent back to refill the form. Card details are deliberately left out. */
   values?: { product: string; name: string; email: string; country: string };
-  placed?: { product: string; serial: string; email: string };
+  placed?: {
+    product: string;
+    serial: string;
+    email: string;
+    emailed: boolean;
+  };
 }
 
 /** True for an MM/YY date whose month has not ended yet. */
@@ -85,11 +91,18 @@ export async function placeOrder(
     return { message: "Could not place your order. Please try again.", values };
   }
 
+  const emailed = await sendSerialEmail({
+    to: values.email,
+    product: product.name,
+    serial: order.serial,
+  });
+
   return {
     placed: {
       product: product.name,
       serial: order.serial,
       email: values.email,
+      emailed,
     },
   };
 }
